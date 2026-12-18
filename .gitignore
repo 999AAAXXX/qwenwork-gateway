@@ -1,0 +1,13 @@
+node_modules/
+data/
+*.log
+*.jsonl
+accounts.json
+stats.json
+cache.json
+cache-prefixes.json
+sessions.json
+calib.json
+config.json
+machine-id.json
+raw-upstream.log

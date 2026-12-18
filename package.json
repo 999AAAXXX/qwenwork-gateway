@@ -1,0 +1,1 @@
+﻿{"name":"qwenwork-gateway","type":"module","private":true,"dependencies":{"undici":"^8.13.1","ws":"^8.23.0"}}
