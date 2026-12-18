@@ -106,7 +106,27 @@ tools-cache.mjs       tools 归一化
 stream-outcome.mjs    流式响应收尾
 latency-sampler.mjs   延迟采样与进程指标
 cache-miss-trace.mjs  缓存未命中诊断
+docs/                 详细文档
 ```
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 请求路径、账号池状态机、计费模型、缓存策略、数据目录 |
+| [docs/PROTOCOL.md](docs/PROTOCOL.md) | 上游双域参数、调用链、请求头、额度放行、模型表、错误语义 |
+| [docs/ADMIN-API.md](docs/ADMIN-API.md) | 全部管理接口、账号导入体、设备授权流程 |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | systemd / Docker / nginx 部署与安全清单 |
+| [docs/FAQ.md](docs/FAQ.md) | 启动、调用、额度、输出异常、账号管理、运维排障 |
+
+## 常见疑问速查
+
+- **502 `没有可用账号`**：池里没有能派活的号，看面板 `accountState`（`empty`/`frozen`/`archived`/停用），或请求前缀与账号 `realm` 不匹配。
+- **余额还有却被判「冻结」**：`freeze_credit` 是请求中的临时预留，`busy` 是健康态；真卡住用 `clearFreeze` 清。
+- **余额还有却被排除**：订阅号 `admission.bypass_balance_check=true` 时不应按阈值判死，检查 `QW_QUOTA_MIN`。
+- **回复正文为空**：思考型模型吃 token，网关会抬 `max_tokens` 并回填 `reasoning_content`；要长正文就显式给大 `max_tokens`。
+- **流式像一次性吐完**：反代开了缓冲，nginx 加 `proxy_buffering off;`。
+- **两个实例能不能共用账号**：不能，会抢会话和一次性 `refresh_token`。
 
 ## 说明
 
